@@ -5,7 +5,7 @@ build_docx.py modulidagi yordamchi funksiyalar yordamida hujjat tanasini to'ldir
 """
 from build_docx import (
     body, center, right, left, h1, h2, h3, bullet, numbered,
-    pagebreak, spacer, code_line, caption, table, dotline, img_box,
+    pagebreak, spacer, code_line, caption, table, dotline, img_box, image,
 )
 
 
@@ -645,7 +645,7 @@ def fill():
          "aloqa tahlil qilinadi. Avval saytning asosiy interfeyslari va ekran "
          "ko\u2018rinishlari tavsiflanadi, so\u2018ngra uch qavatli arxitektura va uning har "
          "bir qatlami yoritiladi.")
-    img_box("(1-rasm uchun joy \u2014 bosh sahifa skrinshotini shu yerga joylashtiring)")
+    image("assets/rasm1.png")
     caption("1-rasm. Qurilish kompaniyasi web saytining bosh sahifasi.")
     body("1-rasmda qurilish kompaniyasi web platformasining asosiy interfeysi (bosh "
          "sahifasi) aks ettirilgan. Sahifaning yuqori qismida kompaniya logotipi, "
@@ -656,7 +656,7 @@ def fill():
          "mijozlar fikrlari va aloqa ma\u2019lumotlari keltirilgan. Interfeys zamonaviy "
          "dizayn tamoyillariga asoslangan bo\u2018lib, foydalanuvchiga qulay va intuitiv "
          "tajriba taqdim etadi.")
-    img_box("(2-rasm uchun joy \u2014 xizmatlar bo\u2018limi skrinshotini shu yerga joylashtiring)")
+    image("assets/rasm2.png")
     caption("2-rasm. Xizmatlar bo\u2018limi va xizmat tafsilotlari sahifasi.")
     body("2-rasmda kompaniyaning xizmatlar bo\u2018limi tasvirlangan. Ushbu sahifada "
          "kompaniya taklif etadigan barcha xizmatlar kartochkalar ko\u2018rinishida "
@@ -666,7 +666,7 @@ def fill():
          "namunaviy loyihalari va narx kalkulyatori joylashgan. Sahifa mijozga "
          "kerakli xizmat haqida to\u2018liq tasavvur beradi va so\u2018rov qoldirishni "
          "osonlashtiradi.")
-    img_box("(3-rasm uchun joy \u2014 portfolio bo\u2018limi skrinshotini shu yerga joylashtiring)")
+    image("assets/rasm3.png")
     caption("3-rasm. Portfolio (loyihalar) bo\u2018limi.")
     body("3-rasmda kompaniyaning portfolio bo\u2018limi aks ettirilgan. Ushbu sahifada "
          "amalga oshirilgan loyihalar grid (panjara) ko\u2018rinishida taqdim etilgan. "
@@ -675,7 +675,7 @@ def fill():
          "saralashi mumkin. Har bir loyiha kartochkasida asosiy rasm, loyiha nomi, "
          "joylashuvi va qisqacha ma\u2019lumot ko\u2018rsatilgan. Kartochka bosilganda loyihaning "
          "to\u2018liq galereyasi va tavsifi bilan batafsil sahifa ochiladi.")
-    img_box("(4-rasm uchun joy \u2014 administrator paneli skrinshotini shu yerga joylashtiring)")
+    image("assets/rasm4.png")
     caption("4-rasm. Administrator paneli \u2014 kontent boshqaruvi.")
     body("4-rasmda saytning administrator paneli tasvirlangan. Ushbu panel orqali "
          "kompaniya xodimlari dasturlash bilimisiz kontentni boshqaradi. Panelda "
@@ -1587,5 +1587,10 @@ app.listen(3000, () => console.log('Server 3000-portda ishlamoqda'));'''
 
 if __name__ == "__main__":
     import build_docx
+    import make_images
+    import os
+    os.makedirs("assets", exist_ok=True)
+    make_images.scene1(); make_images.scene2()
+    make_images.scene3(); make_images.scene4()
     fill()
     build_docx.build("Juraboyev Komronbek Qurilish kompaniyasi web sayti.docx")
